@@ -1,14 +1,14 @@
 # Cameras and Frigate
 
-[← Documentation home](Home.md) · [Getting started](Getting-Started.md) · [YAML Cookbook](YAML-Cookbook.md) · [Troubleshooting](Troubleshooting.md)
+[← Documentation home](Home) · [Getting started](Getting-Started) · [YAML Cookbook](YAML-Cookbook) · [Troubleshooting](Troubleshooting)
 
 ---
 
-Kellie's Voice can show camera snapshots and experimental muted live HLS overlays over whatever you are already watching.
+Kellie's Voice can show camera snapshots, opt-in HLS camera overlays, and an optional automatic screensaver with up to four muted live cameras.
 
 ## What it looks like on the TV
 
-These photos are from the owner's onn 4K Pro in October 2026. The four-camera grid and the Frigate website are on the **development** build, not stable v0.16.11. The home camera feeds and event strip are deliberately obscured for privacy.
+These photos are from the owner's onn 4K Pro in October 2026. The four-camera grid and the Frigate website are included in the **stable v0.16.12** release, opt-in and subject to camera/decoder compatibility. The home camera feeds and event strip are deliberately obscured for privacy.
 
 ![Four muted live cameras and a Close button](https://raw.githubusercontent.com/wiki/chadakenn/Kellies-Voice/onn-live-camera-grid.jpg)
 
@@ -18,6 +18,14 @@ These photos are from the owner's onn 4K Pro in October 2026. The four-camera gr
 
 The diagnostics photo is an example of the status screen, not a working screensaver. Here the watcher is stopped, Home Assistant layout sync has not started, and Android has not sent a dream event.
 
+## Live HA camera screensaver (opt-in, new in v0.16.12)
+
+Enable **Frigate screensaver** and **Home Assistant layout** in the TV's Kellie's Voice settings and grant **Display over other apps**. Select up to four Home Assistant camera entities for the paired TV in Home Assistant. Leave the **Frigate web URL blank** to use the HA-selected grid; a Frigate URL takes priority and shows the Frigate website instead.
+
+In the paired TV's Home Assistant controls choose **HA camera grid playback → Live (one camera)** first, then two or four (advanced) if the TV handles software-decoded HLS reliably. The overview is **muted**, and failed/unsupported HLS returns to snapshots. Use the remote D-pad to select a tile, press **OK** for full-screen and that camera's audio if the stream contains an audio track, and press **Back** to restore the muted 2×2 grid. **Close** ends the viewer. The focused footer control has a gold outline.
+
+On the maintainer's onn Google TV, all four live cameras launched automatically and returned after reboot. Full-screen Doorbell audio, remote Back and focus were field-tested. This does **not** establish other devices, all decoders or audio tracks. See [Frigate screensaver setup](https://github.com/chadakenn/Kellies-Voice/blob/main/docs/FRIGATE_SCREENSAVER.md) for the diagnostics and Resync HA cameras recovery.
+
 ## Snapshot popups
 
 Use `kellies_voice.show_camera`. This is a still image. Optional parameters (v0.16.5+):
@@ -26,7 +34,7 @@ Use `kellies_voice.show_camera`. This is a still image. Optional parameters (v0.
 - `image_fit: fit` — show the entire frame (letterboxed) instead of cropping
 - `refresh_seconds: 3` — periodically update the still (2–30 seconds)
 
-See full examples in the [YAML Cookbook](YAML-Cookbook.md#snapshot-camera).
+See full examples in the [YAML Cookbook](YAML-Cookbook#snapshot-camera).
 
 ## Live camera (experimental)
 
@@ -44,7 +52,7 @@ Short durations (down to 4 seconds) and the same header/fit/refresh options are 
 
 Use the included blueprint `frigate_person_popup.yaml` or a simple automation that calls `show_camera` when a Frigate person occupancy sensor turns on. This produces a **snapshot**, not live video.
 
-Full YAML is in the [YAML Cookbook](YAML-Cookbook.md#frigate-person-automation--blueprint).
+Full YAML is in the [YAML Cookbook](YAML-Cookbook#frigate-person-automation--blueprint).
 
 ## Voice control of cameras
 
@@ -52,9 +60,9 @@ Create clearly named scripts (e.g. "Show doorbell camera live on TV") and expose
 
 ## Next
 
-- [YAML Cookbook](YAML-Cookbook.md)
-- [Troubleshooting](Troubleshooting.md)
+- [YAML Cookbook](YAML-Cookbook)
+- [Troubleshooting](Troubleshooting)
 
 ---
 
-[← All documentation](Home.md) · [Next: YAML Cookbook →](YAML-Cookbook.md)
+[← All documentation](Home) · [Next: YAML Cookbook →](YAML-Cookbook)

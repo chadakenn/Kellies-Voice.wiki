@@ -12,14 +12,6 @@ The Android TV app handles the microphone, floating overlays, on-screen speech, 
 - **SETTINGS** — Home Assistant URL/token, layout control, announcements & cameras, TV alert status, diagnostics, updates, and more.
 - **Connect / reconnect** — manages the main Assist connection (not the alert receiver).
 
-![Main screen on an onn 4K Pro, voice and TV alerts connected](https://raw.githubusercontent.com/wiki/chadakenn/Kellies-Voice/onn-home-connected.jpg)
-
-![Settings menu on the TV](https://raw.githubusercontent.com/wiki/chadakenn/Kellies-Voice/onn-settings-menu.jpg)
-
-The settings list scrolls. Microphone routing is under **Mic input detection**.
-
-![Microphone routing choices, with safe checks available](https://raw.githubusercontent.com/wiki/chadakenn/Kellies-Voice/onn-mic-routing.jpg)
-
 ## Settings menu map
 
 Open **Kellie's Voice → SETTINGS** with your TV remote. Use **Up / Down / OK / Back**. The menu **scrolls**: on smaller displays, lower rows are off-screen until you press **Down**.
