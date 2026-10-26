@@ -4,6 +4,7 @@
 - [🏠 Overview](Home)
 - [🚀 Getting Started](Getting-Started)
 - [📺 TV App & Permissions](TV-App-and-Permissions)
+- [🎛️ TV Settings & Microphone](TV-App-and-Permissions#settings-menu-map)
 - [🏡 Home Assistant Setup](Home-Assistant-HACS-Setup)
 
 **Features**
